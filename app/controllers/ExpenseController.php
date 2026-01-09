@@ -8,7 +8,7 @@ class ExpenseController
 {
     public function index(): void
     {
-        // sécurité
+        
         if (!isset($_SESSION['user_id'])) {
             header('Location: index.php?page=login');
             exit;
@@ -16,7 +16,7 @@ class ExpenseController
 
         $userId = (int) $_SESSION['user_id'];
 
-        // 🔹 ADD expense (form POST depuis la page expenses)
+        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $title       = $_POST['title'] ?? '';
             $amount      = (float) ($_POST['amount'] ?? 0);
@@ -27,12 +27,12 @@ class ExpenseController
                 Expense::create($userId, $title, $amount, $date, $categoryId);
             }
 
-            // redirection pour éviter re-post sur F5
+            
             header('Location: index.php?page=expenses');
             exit;
         }
 
-        // 🔥 DELETE depuis la page "expenses" : ?page=expenses&delete=ID
+        
         if (isset($_GET['delete'])) {
             $expenseId = (int) $_GET['delete'];
             Expense::delete($userId, $expenseId);
@@ -41,10 +41,10 @@ class ExpenseController
             exit;
         }
 
-        // 📋 LISTE des dépenses (pour la vue expenses.php)
+        
         $expenses = Expense::allByUser($userId);
 
-        // 🔹 Fetch categories from DB
+        
         $categories = Category::all();
 
         require __DIR__ . '/../views/expenses.php';

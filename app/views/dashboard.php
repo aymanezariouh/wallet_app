@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -304,6 +305,69 @@
             background: #fc8181;
         }
 
+        .budget-form {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            max-width: 400px;
+        }
+
+        .budget-form input[type="number"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #2d3748;
+            background: #f7fafc;
+            transition: all 0.2s ease;
+            min-width: 0;
+        }
+
+        .budget-form input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .budget-form input[type="number"]::placeholder {
+            color: #a0aec0;
+        }
+
+        .budget-form button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        .budget-form button:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .budget-form button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive adjustments for budget form */
+
         /* Footer */
         .footer {
             background: white;
@@ -372,16 +436,21 @@
                 text-align: left;
             }
 
-            .expense-table td:before {
-                content: attr(data-label);
-                font-weight: 600;
-                color: #4a5568;
-                display: inline-block;
-                width: 100px;
+            .budget-form {
+                padding: 16px;
+                margin-bottom: 24px;}
+
+                .expense-table td:before {
+                    content: attr(data-label);
+                    font-weight: 600;
+                    color: #4a5568;
+                    display: inline-block;
+                    width: 100px;
+                }
             }
-        }
     </style>
 </head>
+
 <body>
     <!-- Header / Navbar -->
     <header class="header">
@@ -389,12 +458,12 @@
             <a href="/" class="logo">MyWallet</a>
             <nav>
                 <nav>
-                <ul class="nav-links">
-                    <li><a href="index.php?page=dashboard">Dashboard</a></li>
-                    <li><a href="index.php?page=expenses">Add expense</a></li>
-                    <li><a href="index.php?page=logout">Logout</a></li>
-                </ul>
-            </nav>
+                    <ul class="nav-links">
+                        <li><a href="index.php?page=dashboard">Dashboard</a></li>
+                        <li><a href="index.php?page=expenses">Add expense</a></li>
+                        <li><a href="index.php?page=logout">Logout</a></li>
+                    </ul>
+                </nav>
             </nav>
         </div>
     </header>
@@ -404,32 +473,44 @@
         <!-- Main Content -->
         <main class="content">
             <h1 class="page-title">Dashboard</h1>
+            <!-- Add Budget Amount -->
+            <form method="post" action="index.php?page=dashboard" class="budget-form">
+                <input
+                    type="number"
+                    name="budget_amount"
+                    placeholder="new budget "
+                    min="0"
+                    step="0.01"
+                    required>
+                <button type="submit">Add to Budget</button>
+            </form>
 
-            <!-- Summary Cards --><div class="summary-cards">
-    <div class="card budget">
-        <div class="card-label">Total Budget</div>
-        <div class="card-value">
-            <?= $totalBudget ?>
-            <span class="card-currency">MAD</span>
-        </div>
-    </div>
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="card budget">
+                    <div class="card-label">Total Budget</div>
+                    <div class="card-value">
+                        <?= $totalBudget ?>
+                        <span class="card-currency">MAD</span>
+                    </div>
+                </div>
 
-    <div class="card spent">
-        <div class="card-label">Total Spent</div>
-        <div class="card-value">
-            <?= $totalSpent ?>
-            <span class="card-currency">MAD</span>
-        </div>
-    </div>
+                <div class="card spent">
+                    <div class="card-label">Total Spent</div>
+                    <div class="card-value">
+                        <?= $totalSpent ?>
+                        <span class="card-currency">MAD</span>
+                    </div>
+                </div>
 
-    <div class="card balance">
-        <div class="card-label">Remaining Balance</div>
-        <div class="card-value">
-            <?= $remaining ?>
-            <span class="card-currency">MAD</span>
-        </div>
-    </div>
-</div>
+                <div class="card balance">
+                    <div class="card-label">Remaining Balance</div>
+                    <div class="card-value">
+                        <?= $remaining ?>
+                        <span class="card-currency">MAD</span>
+                    </div>
+                </div>
+            </div>
             <!-- Expense List Section -->
             <section class="expense-section">
                 <div class="section-header">
@@ -472,4 +553,5 @@
         <p>&copy; 2026 MyWallet - Personal Finance Manager</p>
     </footer>
 </body>
+
 </html>

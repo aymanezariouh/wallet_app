@@ -9,10 +9,10 @@ class Router
 {
     public function affiche(): void
     {
-        // Page par défaut
+        
         $page = $_GET['page'] ?? 'login';
 
-        // Protection : si pas connecté → login
+        
         if (!isset($_SESSION['user_id']) && $page !== 'login') {
             header('Location: index.php?page=login');
             exit;

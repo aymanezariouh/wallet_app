@@ -44,8 +44,7 @@ class User
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
         return $user ?: null;
     }
-
-    // (OPTIONAL) Update user budget later (settings page for example)
+    // Update user budget
     public static function setBudget(int $userId, float $budget): bool
     {
         $pdo = Database::getConnection();
